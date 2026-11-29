@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alma Luz · Velas & Aromas</title>
+<meta name="description" content="Alma Luz · Velas aromáticas y aromas para tu hogar en Costa Rica. Pedidos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PALETA — tomada del logo de Alma Luz
+   ========================================================= */
+:root{
+  --cream:#FBF5EC;       /* fondo principal */
+  --sand:#F4E8D7;        /* fondo de secciones alternas (crema del logo) */
+  --champagne:#E9D6BC;   /* bordes, detalles suaves */
+  --gold-light:#D9B68C;
+  --gold:#B07A47;        /* dorado/bronce principal */
+  --gold-dark:#8A5A30;
+  --brown:#5E3D24;       /* títulos */
+  --ink:#3E2A1A;         /* texto */
+  --muted:#8A7462;
+  --wa:#25D366;
+  --metal:linear-gradient(135deg,#8A5A30 0%,#C3915E 35%,#EBD2AE 50%,#C3915E 65%,#8A5A30 100%);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.7;font-size:17px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wa-svg{width:20px;height:20px;fill:currentColor}
+
+/* Tipografía */
+.eyebrow{font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2,h3{font-family:var(--serif);color:var(--brown);font-weight:500;line-height:1.1}
+h2{font-size:clamp(36px,4.5vw,52px);margin:10px 0 14px}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lead{color:var(--muted);max-width:560px;font-size:17px}
+.center{text-align:center}.center .lead{margin:0 auto}
+.rule{width:70px;height:1px;background:var(--gold);margin:22px auto;position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.btn-gold{background:var(--metal);background-size:200% 100%;color:#fff;box-shadow:0 10px 26px rgba(138,90,48,.28)}
+.btn-gold:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn-line{border:1px solid var(--gold);color:var(--gold-dark)}
+.btn-line:hover{background:var(--gold);color:#fff}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+header.scrolled{background:rgba(251,245,236,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--champagne)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px;border-radius:50%}
+.brand b{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--brown);letter-spacing:.08em;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:.35em;color:var(--gold);margin-top:4px}
+nav.links{display:flex;gap:34px;align-items:center;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+nav.links a:not(.btn){position:relative;padding:4px 0}
+nav.links a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:.3s}
+nav.links a:not(.btn):hover::after{right:0}
+nav.links .btn{padding:11px 20px;font-size:12px}
+.burger{display:none;width:42px;height:42px;align-items:center;justify-content:center;color:var(--brown);background:none;border:0;cursor:pointer}
+.burger svg{width:26px;height:26px}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 60% 70% at 75% 50%,#fffaf2 0%,transparent 70%),radial-gradient(circle at 10% 90%,var(--sand),transparent 50%),var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,86px);margin:18px 0 22px;font-weight:400}
+.hero p{font-size:19px;color:var(--muted);max-width:480px;margin-bottom:36px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{position:relative;display:grid;place-items:center}
+.hero-art .glow{position:absolute;width:115%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(233,190,130,.45) 0%,rgba(233,190,130,0) 62%);animation:breathe 5s ease-in-out infinite}
+.hero-art .ring{position:absolute;width:108%;aspect-ratio:1;border-radius:50%;border:1px solid var(--champagne)}
+.hero-art .ring.r2{width:124%;border-style:dashed;opacity:.6;animation:spin 80s linear infinite}
+.hero-art img{width:100%;max-width:440px;border-radius:50%;position:relative;box-shadow:0 30px 70px rgba(94,61,36,.22)}
+@keyframes breathe{50%{transform:scale(1.07);opacity:.75}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint span{width:1px;height:36px;background:linear-gradient(var(--gold),transparent)}
+
+/* ---------- Secciones ---------- */
+section{padding:110px 0;position:relative}
+.alt{background:var(--sand)}
+.branch{display:block;margin:0 auto 6px;width:120px;height:34px;color:var(--gold)}
+
+/* Nosotros */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-card{position:relative;aspect-ratio:4/5;border-radius:220px 220px 18px 18px;background:linear-gradient(170deg,#fffaf3,var(--champagne));display:grid;place-items:center;overflow:hidden;border:1px solid var(--champagne)}
+.about-card svg{width:92%;height:92%}
+.about-card::after{content:"";position:absolute;inset:14px;border-radius:206px 206px 10px 10px;border:1px solid rgba(176,122,71,.35);pointer-events:none}
+.about p{margin-bottom:16px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.value{border-top:1px solid var(--gold-light);padding-top:14px}
+.value b{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--brown);display:block}
+.value span{font-size:14px;color:var(--muted)}
+
+/* Colecciones */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.card{background:var(--cream);border-radius:18px;overflow:hidden;border:1px solid var(--champagne);display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(94,61,36,.13)}
+.card .art{aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fffaf2,var(--sand) 75%)}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.card .art svg{width:62%;height:62%}
+.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:26px;margin-bottom:6px}
+.card p{font-size:15px;color:var(--muted);flex:1;margin-bottom:18px}
+.card a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--gold-dark);display:inline-flex;align-items:center;gap:8px}
+.card a:hover{color:var(--gold)}
+
+/* Aromas */
+.aromas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.aroma{background:rgba(255,255,255,.55);border:1px solid var(--champagne);border-radius:18px;padding:28px;display:flex;gap:18px;align-items:flex-start;transition:.3s}
+.aroma:hover{background:#fff}
+.aroma .dot{width:54px;height:54px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 -6px 12px rgba(0,0,0,.08),0 6px 16px rgba(94,61,36,.12)}
+.aroma h3{font-size:24px}
+.aroma .notes{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:2px 0 6px}
+.aroma p{font-size:15px;color:var(--muted)}
+
+/* Ocasiones */
+.occasions{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.occ{text-align:center;padding:34px 22px;border-radius:18px;background:var(--cream);border:1px solid var(--champagne)}
+.occ .ic{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold-light);color:var(--gold)}
+.occ .ic svg{width:28px;height:28px}
+.occ h3{font-size:24px;margin-bottom:6px}
+.occ p{font-size:15px;color:var(--muted)}
+.custom-cta{margin-top:50px;text-align:center}
+
+/* Cómo pedir */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:16%;right:16%;height:1px;background:repeating-linear-gradient(90deg,var(--gold-light) 0 6px,transparent 6px 12px)}
+.step{text-align:center;position:relative}
+.step .num{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;background:var(--metal);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:30px;box-shadow:0 0 0 8px var(--cream)}
+.alt .step .num{box-shadow:0 0 0 8px var(--sand)}
+.step h3{font-size:26px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted);max-width:280px;margin:0 auto}
+
+/* FAQ */
+.faq{max-width:780px;margin:50px auto 0}
+.faq details{border-bottom:1px solid var(--champagne);padding:22px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-size:24px;color:var(--brown);font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:28px;color:var(--gold);transition:.3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:10px;font-size:16px}
+
+/* Contacto */
+.contact{background:linear-gradient(160deg,#5E3D24,#3E2A1A);color:#F4E8D7;text-align:center;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:-40%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(circle,rgba(217,182,140,.22),transparent 60%)}
+.contact .wrap{position:relative}
+.contact h2{color:#FBF5EC}
+.contact h2 em{color:var(--gold-light)}
+.contact .lead{color:#d8c4ad}
+.contact .eyebrow{color:var(--gold-light)}
+.contact-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 26px rgba(37,211,102,.3)}
+.btn-wa:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(244,232,215,.45);color:#F4E8D7}
+.btn-ghost:hover{background:rgba(244,232,215,.1)}
+.contact-info{display:flex;justify-content:center;gap:46px;flex-wrap:wrap;margin-top:54px;font-size:15px;color:#d8c4ad}
+.contact-info div{display:flex;align-items:center;gap:10px}
+.contact-info svg{color:var(--gold-light)}
+
+footer{background:#2f1f13;color:#bba58c;font-size:13px;padding:26px 0;text-align:center;letter-spacing:.06em}
+footer .social{display:flex;justify-content:center;gap:18px;margin-bottom:12px}
+footer .social a{width:38px;height:38px;border:1px solid #5a4330;border-radius:50%;display:grid;place-items:center;transition:.2s}
+footer .social a:hover{border-color:var(--gold-light);color:var(--gold-light)}
+footer .social svg{width:17px;height:17px}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:.2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+/* Animación de aparición */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .occasions{grid-template-columns:repeat(2,1fr)}
+  .aromas{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .burger{display:flex}
+  nav.links{position:fixed;top:84px;left:0;right:0;flex-direction:column;gap:22px;padding:30px 24px 36px;background:var(--cream);border-bottom:1px solid var(--champagne);box-shadow:0 20px 40px rgba(94,61,36,.1);transform:translateY(-130%);transition:.35s;z-index:-1}
+  header.open nav.links{transform:none}
+  header.open{background:var(--cream)}
+  .hero{padding:110px 0 70px;text-align:center}
+  .hero .wrap{grid-template-columns:1fr;gap:50px}
+  .hero-art{order:-1;max-width:290px;margin:0 auto}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero .actions{justify-content:center}
+  .scroll-hint{display:none}
+  section{padding:80px 0}
+  .about{grid-template-columns:1fr;gap:44px}
+  .about-card{max-width:360px;margin:0 auto;width:100%}
+  .steps{grid-template-columns:1fr;gap:36px}
+  .steps::before{display:none}
+}
+@media (max-width:560px){
+  .grid,.occasions,.aromas{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr}
+  .brand b{font-size:22px}
+  .brand img{width:44px;height:44px}
+  .hero .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="top">
+  <div class="wrap">
+    <a href="#inicio" class="brand">
+      <img src="logo.jpg" alt="Logo Alma Luz">
+      <div><b>ALMA LUZ</b><small>VELAS &amp; AROMAS</small></div>
+    </a>
+    <nav class="links" id="nav">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#colecciones">Colecciones</a>
+      <a href="#aromas">Aromas</a>
+      <a href="#pedidos">Cómo pedir</a>
+      <a class="btn btn-gold wa-link" href="#" target="_blank" rel="noopener">Contáctanos</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú">
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Velas &amp; Aromas</span>
+      <h1>Enciende la <em>calma</em> de tu hogar</h1>
+      <p>Velas aromáticas pensadas para crear momentos de paz, calidez y bienestar. Cada aroma es una pausa para tu alma.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#colecciones">Ver colecciones</a>
+        <a class="btn btn-line wa-link" href="#" target="_blank" rel="noopener">
+          <svg class="wa-svg" viewBox="0 0 24 24"><path id="wa-path" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+          Escríbenos
+        </a>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="glow"></div><div class="ring"></div><div class="ring r2"></div>
+      <img src="logo.jpg" alt="Alma Luz · Velas & Aromas">
+    </div>
+  </div>
+  <div class="scroll-hint">Descubre<span></span></div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section id="nosotros" class="alt">
+  <div class="wrap about">
+    <div class="about-card reveal" id="aboutArt"></div>
+    <div class="reveal">
+      <span class="eyebrow">Nuestra historia</span>
+      <h2>Luz que nace del <em>alma</em></h2>
+      <p>Alma Luz nació del deseo de convertir cada rincón del hogar en un refugio. Creemos que una vela encendida tiene el poder de cambiar el ambiente: invita a respirar, a desconectarse y a disfrutar el momento.</p>
+      <p>Cuidamos cada detalle, desde la selección de los aromas hasta la presentación, para que cada vela sea un regalo, para ti o para alguien especial.</p>
+      <div class="values">
+        <div class="value"><b>Con dedicación</b><span>Cada pieza cuidada al detalle</span></div>
+        <div class="value"><b>Aromas únicos</b><span>Fragancias que abrazan</span></div>
+        <div class="value"><b>Para regalar</b><span>Presentaciones especiales</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLECCIONES ============ -->
+<section id="colecciones">
+  <div class="wrap center">
+    <svg class="branch" viewBox="0 0 120 34"><use href="#branch"/></svg>
+    <span class="eyebrow">Colecciones</span>
+    <h2>Encuentra tu <em>luz</em></h2>
+    <p class="lead">Conoce nuestras líneas de velas y aromas. Escríbenos por WhatsApp para consultar disponibilidad, tamaños y precios.</p>
+    <div class="grid" id="productos"></div>
+  </div>
+</section>
+
+<!-- ============ AROMAS ============ -->
+<section id="aromas" class="alt">
+  <div class="wrap center">
+    <svg class="branch" viewBox="0 0 120 34"><use href="#branch"/></svg>
+    <span class="eyebrow">Fragancias</span>
+    <h2>Un aroma para cada <em>momento</em></h2>
+    <p class="lead">Elige la fragancia que mejor acompañe tu espacio y tu estado de ánimo.</p>
+    <div class="aromas" id="aromasGrid" style="text-align:left"></div>
+  </div>
+</section>
+
+<!-- ============ OCASIONES ============ -->
+<section id="ocasiones">
+  <div class="wrap center">
+    <svg class="branch" viewBox="0 0 120 34"><use href="#branch"/></svg>
+    <span class="eyebrow">Detalles especiales</span>
+    <h2>Velas para cada <em>ocasión</em></h2>
+    <p class="lead">Creamos detalles personalizados para regalar y para celebrar.</p>
+    <div class="occasions">
+      <div class="occ reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg></div><h3>Regalos</h3><p>Cumpleaños, aniversarios y detalles para alguien especial.</p></div>
+      <div class="occ reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2"/></svg></div><h3>Bodas y eventos</h3><p>Recuerdos y decoración para bodas, baby showers y celebraciones.</p></div>
+      <div class="occ reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></div><h3>Empresas</h3><p>Obsequios corporativos para clientes y colaboradores.</p></div>
+      <div class="occ reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0112 6a5.3 5.3 0 019.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></div><h3>Para ti</h3><p>Rituales de autocuidado, relajación y bienestar en casa.</p></div>
+    </div>
+    <div class="custom-cta reveal">
+      <a class="btn btn-line wa-custom" href="#" target="_blank" rel="noopener">Solicitar pedido personalizado</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO PEDIR ============ -->
+<section id="pedidos" class="alt">
+  <div class="wrap center">
+    <svg class="branch" viewBox="0 0 120 34"><use href="#branch"/></svg>
+    <span class="eyebrow">Pedidos</span>
+    <h2>¿Cómo <em>pedir</em>?</h2>
+    <p class="lead">Hacer tu pedido es muy sencillo.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Elige</h3><p>Explora nuestras colecciones y aromas, y elige tu favorita.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Escríbenos</h3><p>Contáctanos por WhatsApp y te confirmamos disponibilidad y precio.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Recíbela</h3><p>Coordinamos el pago y la entrega para que la disfrutes en casa.</p></div>
+    </div>
+
+    <div class="faq" style="text-align:left">
+      <details><summary>¿Hacen envíos?</summary><p>Sí. Escríbenos por WhatsApp con tu ubicación y te indicamos las opciones de entrega y el costo.</p></details>
+      <details><summary>¿Qué métodos de pago aceptan?</summary><p>Puedes pagar por SINPE Móvil o transferencia. Te confirmamos los detalles al hacer tu pedido.</p></details>
+      <details><summary>¿Puedo personalizar mi vela?</summary><p>¡Claro! Hacemos pedidos personalizados para regalos, eventos y empresas. Cuéntanos tu idea y la hacemos realidad.</p></details>
+      <details><summary>¿Cuánto tiempo dura una vela?</summary><p>Depende del tamaño. Pregúntanos por las horas de duración aproximadas de cada presentación.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow">Contacto</span>
+    <h2>Llevemos <em>luz</em> a tu hogar</h2>
+    <p class="lead" style="margin:0 auto">Estamos para ayudarte a elegir el aroma perfecto. Escríbenos y con gusto te atendemos.</p>
+    <div class="contact-row">
+      <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg class="wa-svg" viewBox="0 0 24 24"><use href="#wa-path"/></svg>Escribir por WhatsApp</a>
+      <a class="btn btn-ghost" href="#" id="igBtn" target="_blank" rel="noopener">Síguenos en Instagram</a>
+    </div>
+    <div class="contact-info">
+      <div><svg class="i" viewBox="0 0 24 24"><path d="M3 21l1.7-5A9 9 0 1112 21a9 9 0 01-4.3-1.1z"/></svg><span id="phoneText"></span></div>
+      <div><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Costa Rica</div>
+      <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="hoursText"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="social">
+    <a href="#" id="igLink" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+    <a href="#" id="fbLink" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+    <a class="wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24"><path d="M3 21l1.7-5A9 9 0 1112 21a9 9 0 01-4.3-1.1z"/></svg></a>
+  </div>
+  © <span id="year"></span> Alma Luz · Velas &amp; Aromas
+</footer>
+
+<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa-path"/></svg></a>
+
+<!-- Símbolos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="branch" viewBox="0 0 120 34">
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+      <path d="M8 17h104"/>
+      <path d="M60 17l-4-4M60 17l4-4"/>
+      <path d="M30 17c-4-6-10-8-14-7 3 4 8 7 14 7zM30 17c-4 6-10 8-14 7 3-4 8-7 14-7z"/>
+      <path d="M90 17c4-6 10-8 14-7-3 4-8 7-14 7zM90 17c4 6 10 8 14 7-3-4-8-7-14-7z"/>
+    </g>
+    <circle cx="60" cy="7" r="1.6" fill="currentColor"/><circle cx="8" cy="17" r="1.6" fill="currentColor"/><circle cx="112" cy="17" r="1.6" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — edita estos datos
+   ========================================================= */
+const NEGOCIO = {
+  nombre: "Alma Luz",
+  whatsapp: "50684837251",                 // número con código de país, sin + ni espacios
+  telefonoVisible: "8483-7251",
+  horario: "Lun a Sáb · 9:00 a. m. – 7:00 p. m.",   // ← ajusta el horario
+  instagram: "#",                           // ← pega aquí el enlace de Instagram
+  facebook: "#",                            // ← pega aquí el enlace de Facebook
+};
+
+/* COLECCIONES — cambia nombres y descripciones.
+   foto: ruta de una foto real (ej. "fotos/vela-vaso.jpg"). Sin foto se muestra una ilustración.
+   cera / frasco: colores de la ilustración. forma: "vaso" | "lata" | "pilar" | "difusor" */
+const COLECCIONES = [
+  { nombre:"Velas en vaso",     desc:"Velas aromáticas en vasos de vidrio, ideales para la sala o la habitación.", forma:"vaso",    cera:"#F3E3CC", frasco:"#E7D2B5" },
+  { nombre:"Velas de viaje",    desc:"Presentación en lata, pequeña y práctica para llevar tu aroma favorito.",     forma:"lata",    cera:"#EFD9BD", frasco:"#C9A57A" },
+  { nombre:"Velas decorativas", desc:"Velas de pilar para decorar y crear ambientes cálidos.",                       forma:"pilar",   cera:"#F6EBDD", frasco:"#F6EBDD" },
+  { nombre:"Difusores",         desc:"Aroma continuo para tu hogar, sin llama y con varillas de ratán.",            forma:"difusor", cera:"#E9C99E", frasco:"#D9B68C" },
+];
+
+const AROMAS = [
+  { nombre:"Canela",              notas:"Especiado · Cálido",     desc:"Cálida y acogedora, llena tu hogar de un aroma reconfortante.",        color:"#C98A52" },
+  { nombre:"Frutos Rojos",        notas:"Frutal · Dulce",         desc:"Fresas, frambuesas y moras en un aroma alegre y vibrante.",            color:"#C9535E" },
+  { nombre:"Lavanda",             notas:"Floral · Relajante",     desc:"Ideal para descansar y cerrar el día con calma.",                      color:"#B9A6D6" },
+  { nombre:"Caramelo",            notas:"Gourmand · Dulce",       desc:"Dulce y envolvente, como un postre recién hecho.",                     color:"#D9A066" },
+  { nombre:"Frutos Pasionales",   notas:"Tropical · Intenso",     desc:"Una mezcla frutal y tropical llena de energía.",                       color:"#E3A23B" },
+  { nombre:"Aires Navideños",     notas:"Festivo · Fresco",       desc:"La magia de la Navidad hecha aroma para compartir en familia.",        color:"#6E8F6A" },
+  { nombre:"Gingerbread Cookies", notas:"Especiado · Gourmand",   desc:"Galletas de jengibre recién horneadas, dulces y especiadas.",          color:"#B07444" },
+  { nombre:"Noche Encantada",     notas:"Misterioso · Envolvente",desc:"Un aroma profundo y elegante para noches especiales.",                 color:"#5B4A7E" },
+  { nombre:"Pumpkin Dream",       notas:"Otoñal · Cálido",        desc:"Calabaza y especias en un aroma suave y reconfortante.",               color:"#E08A3C" },
+];
+
+/* ========================================================= */
+const $ = s => document.querySelector(s);
+const wa = msg => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+document.querySelectorAll(".wa-link").forEach(a => a.href = wa(`Hola ${NEGOCIO.nombre} ✨, me gustaría recibir información sobre sus velas.`));
+document.querySelectorAll(".wa-custom").forEach(a => a.href = wa(`Hola ${NEGOCIO.nombre} ✨, me interesa un pedido personalizado. Les cuento mi idea:`));
+$("#phoneText").textContent = NEGOCIO.telefonoVisible;
+$("#hoursText").textContent = NEGOCIO.horario;
+/* Oculta los botones de redes que aún no tienen enlace */
+[["#igLink",NEGOCIO.instagram],["#igBtn",NEGOCIO.instagram],["#fbLink",NEGOCIO.facebook]].forEach(([sel,url]) => {
+  if (!url || url === "#") $(sel).style.display = "none"; else $(sel).href = url;
+});
+$("#year").textContent = new Date().getFullYear();
+
+/* Ilustración de vela en SVG */
+function vela({forma, cera, frasco}, id){
+  const flame = (x,y) => `
+    <ellipse cx="${x}" cy="${y-14}" rx="34" ry="40" fill="url(#glow${id})"/>
+    <path d="M${x} ${y-36} C${x+9} ${y-22} ${x+8} ${y-8} ${x} ${y-2} C${x-8} ${y-8} ${x-9} ${y-22} ${x} ${y-36}Z" fill="url(#fl${id})"/>
+    <path d="M${x} ${y-20} C${x+3} ${y-13} ${x+3} ${y-7} ${x} ${y-4} C${x-3} ${y-7} ${x-3} ${y-13} ${x} ${y-20}Z" fill="#fff8e6"/>
+    <line x1="${x}" y1="${y-3}" x2="${x}" y2="${y+6}" stroke="#4a3322" stroke-width="2"/>`;
+  const defs = `<defs>
+    <radialGradient id="glow${id}"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fl${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E88A2E"/><stop offset=".6" stop-color="#F7B84B"/><stop offset="1" stop-color="#FFE7A8"/></linearGradient>
+    <linearGradient id="gl${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="mt${id}" x1="0" x2="1"><stop offset="0" stop-color="#8A5A30"/><stop offset=".4" stop-color="#D9B68C"/><stop offset=".55" stop-color="#F1DDBF"/><stop offset="1" stop-color="#8A5A30"/></linearGradient>
+  </defs>`;
+  const shadow = `<ellipse cx="100" cy="186" rx="62" ry="7" fill="#5E3D24" opacity=".12"/>`;
+  let body = "";
+  if (forma === "vaso") body = `
+    <rect x="52" y="78" width="96" height="106" rx="14" fill="${frasco}" opacity=".55"/>
+    <rect x="56" y="96" width="88" height="84" rx="10" fill="${cera}"/>
+    <ellipse cx="100" cy="96" rx="44" ry="7" fill="#fffaf2"/>
+    <rect x="52" y="78" width="96" height="106" rx="14" fill="url(#gl${id})" stroke="#c9a57a" stroke-opacity=".5"/>
+    <rect x="66" y="122" width="68" height="36" rx="3" fill="#FBF5EC" stroke="url(#mt${id})" stroke-width="1.5"/>
+    <text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10.5" fill="#8A5A30" letter-spacing="1.5">ALMA LUZ</text>
+    <line x1="86" y1="146" x2="114" y2="146" stroke="#B07A47" stroke-width=".8"/>
+    ${flame(100,98)}`;
+  if (forma === "lata") body = `
+    <rect x="46" y="120" width="108" height="62" rx="10" fill="url(#mt${id})"/>
+    <ellipse cx="100" cy="122" rx="54" ry="10" fill="#C3915E"/>
+    <ellipse cx="100" cy="122" rx="48" ry="7.5" fill="${cera}"/>
+    <rect x="68" y="140" width="64" height="26" rx="13" fill="#FBF5EC" opacity=".92"/>
+    <text x="100" y="157" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9.5" fill="#8A5A30" letter-spacing="1.2">ALMA LUZ</text>
+    ${flame(100,120)}`;
+  if (forma === "pilar") body = `
+    <rect x="64" y="70" width="72" height="114" rx="8" fill="${cera}" stroke="#E2CCAE"/>
+    <rect x="64" y="70" width="72" height="114" rx="8" fill="url(#gl${id})"/>
+    <ellipse cx="100" cy="72" rx="36" ry="6" fill="#fffaf2"/>
+    <path d="M64 150h72" stroke="url(#mt${id})" stroke-width="5"/>
+    <path d="M78 74c0 8 3 10 3 16" stroke="#EADBC4" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="40" y="182" width="120" height="6" rx="3" fill="url(#mt${id})"/>
+    ${flame(100,72)}`;
+  if (forma === "difusor") body = `
+    <line x1="96" y1="96" x2="70" y2="20" stroke="#8A6A4A" stroke-width="2.4"/>
+    <line x1="100" y1="96" x2="100" y2="14" stroke="#8A6A4A" stroke-width="2.4"/>
+    <line x1="104" y1="96" x2="132" y2="22" stroke="#8A6A4A" stroke-width="2.4"/>
+    <line x1="98" y1="96" x2="84" y2="18" stroke="#8A6A4A" stroke-width="2.4"/>
+    <path d="M86 92h28v10c22 8 30 28 30 46 0 22-14 36-44 36s-44-14-44-36c0-18 8-38 30-46z" fill="${frasco}" opacity=".45"/>
+    <path d="M58 132c10 4 74 4 84 0 4 8 5 14 5 18 0 22-16 34-47 34s-47-12-47-34c0-4 1-10 5-18z" fill="${cera}" opacity=".9"/>
+    <path d="M86 92h28v10c22 8 30 28 30 46 0 22-14 36-44 36s-44-14-44-36c0-18 8-38 30-46z" fill="url(#gl${id})" stroke="#c9a57a" stroke-opacity=".6"/>
+    <rect x="84" y="86" width="32" height="10" rx="3" fill="url(#mt${id})"/>
+    <text x="100" y="164" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="#6b4a2c" letter-spacing="2">ALMA LUZ</text>`;
+  return `<svg viewBox="0 0 200 200">${defs}${shadow}${body}</svg>`;
+}
+
+$("#productos").innerHTML = COLECCIONES.map((c,i) => `
+  <article class="card reveal" style="text-align:left">
+    <div class="art">${c.foto ? `<img src="${c.foto}" alt="${c.nombre}" loading="lazy">` : vela(c, i)}</div>
+    <div class="body">
+      <h3>${c.nombre}</h3>
+      <p>${c.desc}</p>
+      <a href="${wa(`Hola ${NEGOCIO.nombre} ✨, me interesan las ${c.nombre.toLowerCase()}. ¿Me podrían dar más información?`)}" target="_blank" rel="noopener">Consultar
+        <svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>`).join("");
+
+$("#aromasGrid").innerHTML = AROMAS.map(a => `
+  <div class="aroma reveal">
+    <span class="dot" style="background:radial-gradient(circle at 35% 30%,#fff 0%,${a.color} 55%)"></span>
+    <div><h3>${a.nombre}</h3><div class="notes">${a.notas}</div><p>${a.desc}</p></div>
+  </div>`).join("");
+
+/* Ilustración de "Nosotros" */
+$("#aboutArt").innerHTML = vela({forma:"vaso", cera:"#F3E3CC", frasco:"#E7D2B5"}, "about");
+
+/* Header al hacer scroll + menú móvil */
+const header = $("#top");
+const onScroll = () => header.classList.toggle("scrolled", scrollY > 30);
+addEventListener("scroll", onScroll); onScroll();
+$("#burger").onclick = () => header.classList.toggle("open");
+document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => header.classList.remove("open")));
+
+/* Animación de aparición */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}), {threshold:.12}) : null;
+document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+</script>
+</body>
+</html>
